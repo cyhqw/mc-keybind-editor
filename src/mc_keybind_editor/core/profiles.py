@@ -17,10 +17,11 @@ from .models import (
     TranslationSourceKind,
     UNBOUND_KEY,
 )
+from .settings_store import default_data_dir
 
 
 def default_profiles_dir() -> Path:
-    return Path.home() / ".mc-keybind-editor" / "profiles"
+    return default_data_dir() / "profiles"
 
 
 def _slugify(name: str) -> str:

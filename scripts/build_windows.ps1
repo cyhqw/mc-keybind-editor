@@ -26,6 +26,8 @@ Write-Host "[3/4] Building Windows portable app..."
     --windowed `
     --onedir `
     --name "MCKeybindEditor" `
+    --icon "src\mc_keybind_editor\ui\assets\app_icon.ico" `
+    --add-data "src\mc_keybind_editor\ui\assets;mc_keybind_editor\ui\assets" `
     --paths "src" `
     main.py
 

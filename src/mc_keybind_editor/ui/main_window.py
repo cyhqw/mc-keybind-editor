@@ -34,11 +34,12 @@ from ..core.safe_io import MinecraftRunningError, SafeWriteError, save_instance_
 from ..core.scanner import scan_minecraft_root
 from ..core.service import load_instance
 from ..core.settings_store import AppSettings, path_key
+from .about_page import AboutPage
 from .key_capture import KeyCaptureButton
 from .keyboard_view import KeyboardMouseView
 from .profiles_dialog import ProfilesPage
 from .sync_dialog import SyncPage
-from .theme import TOKENS, apply_windows_titlebar_theme, asset_icon, install_combo_popup_polish
+from .theme import TOKENS, app_icon, apply_windows_titlebar_theme, asset_icon, install_combo_popup_polish
 
 
 def _root_display_label(root: Path) -> str:
@@ -139,12 +140,14 @@ class MainWindow(QMainWindow):
     PAGE_SHORTCUTS = 0
     PAGE_PROFILES = 1
     PAGE_SYNC = 2
+    PAGE_ABOUT = 3
     _ADD_ROOT_SENTINEL = "__add_root__"
 
     def __init__(self, initial_root: Optional[Path] = None) -> None:
         super().__init__()
         install_combo_popup_polish(QApplication.instance())
         self.setWindowTitle("Minecraft 快捷键编辑器")
+        self.setWindowIcon(app_icon())
         self.resize(960, 620)
         self.setMinimumSize(760, 500)
 
@@ -207,6 +210,9 @@ class MainWindow(QMainWindow):
 
         self.sync_page = SyncPage(self)
         self.stack.addWidget(self.sync_page)
+
+        self.about_page = AboutPage(self._settings, self._profile_store, self)
+        self.stack.addWidget(self.about_page)
 
         shell.addWidget(self.stack, stretch=1)
 
@@ -301,6 +307,12 @@ class MainWindow(QMainWindow):
             lay.addWidget(btn)
 
         lay.addStretch()
+
+        div_bottom = QFrame()
+        div_bottom.setObjectName("HDivider")
+        lay.addWidget(div_bottom)
+        lay.addSpacing(4)
+        lay.addWidget(self._make_nav_button(self.PAGE_ABOUT, "关于", "icon_info.svg"))
 
         sidebar.set_expand_callback(self._on_sidebar_expand_changed)
         return sidebar

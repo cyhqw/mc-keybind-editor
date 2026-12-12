@@ -2,15 +2,53 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import List, Optional
+
+
+def default_data_dir() -> Path:
+    """Local data directory: mke/ next to the app (exe or source checkout)."""
+    override = os.environ.get("MC_KEYBIND_EDITOR_DATA_DIR")
+    if override:
+        return Path(override)
+    for base in _data_dir_candidates():
+        try:
+            data = base / "mke"
+            data.mkdir(parents=True, exist_ok=True)
+            return data
+        except OSError:
+            continue
+    # Last resort: never let a directory problem block startup.
+    return Path.home() / ".mc-keybind-editor"
+
+
+def _data_dir_candidates() -> List[Path]:
+    bases: List[Path] = []
+    app_dir = _app_dir()
+    if app_dir is not None:
+        bases.append(app_dir)
+    try:
+        bases.append(Path.cwd())
+    except OSError:
+        pass
+    return bases
+
+
+def _app_dir() -> Optional[Path]:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "pyproject.toml").is_file():
+            return parent
+    return None
 
 
 def default_settings_path() -> Path:
     override = os.environ.get("MC_KEYBIND_EDITOR_SETTINGS")
     if override:
         return Path(override)
-    return Path.home() / ".mc-keybind-editor" / "settings.json"
+    return default_data_dir() / "settings.json"
 
 
 def path_key(path: Path) -> str:

@@ -28,5 +28,8 @@ htmlcov/
 Thumbs.db
 desktop.ini
 
+# Local runtime data (settings, saved profiles)
+mke/
+
 # Local scratch / design tooling
 .impeccable/

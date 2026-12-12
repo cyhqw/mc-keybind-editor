@@ -54,6 +54,38 @@ def asset_icon(filename: str, color: Optional[str] = None, size: int = 18) -> QI
     return QIcon(px)
 
 
+def app_icon() -> QIcon:
+    """Return the application window/taskbar icon."""
+    icon = QIcon()
+    ico_path = _ASSETS_DIR / "app_icon.ico"
+    png_path = _ASSETS_DIR / "app_icon.png"
+    if sys.platform == "win32" and ico_path.is_file():
+        icon.addFile(str(ico_path))
+    if png_path.is_file():
+        icon.addFile(str(png_path))
+    return icon
+
+
+@lru_cache(maxsize=16)
+def app_brand_pixmap(size: int = 46) -> QPixmap:
+    """Return a crisp HiDPI QPixmap of the application icon for in-app brand display."""
+    png_path = _ASSETS_DIR / "app_icon.png"
+    if not png_path.is_file():
+        return QPixmap()
+    dpr = 2
+    src = QPixmap(str(png_path))
+    if src.isNull():
+        return QPixmap()
+    scaled = src.scaled(
+        size * dpr,
+        size * dpr,
+        Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
+    )
+    scaled.setDevicePixelRatio(float(dpr))
+    return scaled
+
+
 def apply_windows_titlebar_theme(widget: QWidget) -> None:
     """Apply matching light caption, text, and border colors to the native Windows 11 titlebar."""
     if sys.platform != "win32":
@@ -440,6 +472,52 @@ QFrame#SettingGroup {
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 10px;
+}
+
+/* --- About Page --- */
+QLabel#BrandBadge {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    padding: 0px;
+}
+
+QLabel#AboutTitle {
+    color: #111827;
+    font-size: 18px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel#VersionBadge {
+    background-color: #ecfdf5;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 2px 9px;
+    color: #15803d;
+    font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QLabel#AboutDesc {
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.5;
+    background: transparent;
+}
+
+QLabel#AboutRowKey {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QLabel#AboutRowValue {
+    color: #111827;
+    font-size: 13px;
+    background: transparent;
 }
 
 /* --- Bottom Contextual Action Bar (Replaces bulky right inspector) --- */

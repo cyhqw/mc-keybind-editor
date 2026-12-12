@@ -13,6 +13,8 @@ python3 -m PyInstaller \
   --windowed \
   --onedir \
   --name "MCKeybindEditor" \
+  --icon "src/mc_keybind_editor/ui/assets/app_icon.png" \
+  --add-data "src/mc_keybind_editor/ui/assets:mc_keybind_editor/ui/assets" \
   --paths "src" \
   main.py
 
