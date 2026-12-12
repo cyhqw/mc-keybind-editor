@@ -19,5 +19,6 @@ python3 -m PyInstaller \
   main.py
 
 cd dist
-zip -r "MCKeybindEditor-macos.zip" "MCKeybindEditor.app"
+rm -f "MCKeybindEditor-macos.zip"
+ditto -c -k --sequesterRsrc --keepParent "MCKeybindEditor.app" "MCKeybindEditor-macos.zip"
 echo "Done! Output: dist/MCKeybindEditor-macos.zip"
