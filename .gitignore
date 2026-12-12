@@ -1,5 +1,6 @@
 # Virtual environments
 .build-venv/
+.build-venv-windows/
 .venv/
 venv/
 env/
@@ -8,6 +9,7 @@ env/
 build/
 dist/
 *.spec
+!scripts/mc_keybind_editor_windows.spec
 *.egg-info/
 .eggs/
 

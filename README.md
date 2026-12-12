@@ -1,8 +1,8 @@
 # mc-keybind-editor
 
-一个用来修改 Minecraft Java 版快捷键的桌面工具（基于 Python + PySide6）。
+一个用来修改 Minecraft Java 版快捷键的桌面工具（基于 Python + PySide6 Essentials）。
 
-为什么这么大？因为作者 Qt 用魔了，结果构建出来一看一坨（）。
+Windows 版使用精简的 Qt Essentials 组件，并打包为单个可执行文件；不包含应用未使用的 QML、WebEngine 等 Qt 扩展。
 
 为了处理键位冲突启动游戏太折腾了。这个工具直接读取 `.minecraft` 里的 `options.txt` 和各处语言文件，不用开游戏就能把键位理顺，同时提供了实用的按键方案功能。
 
@@ -34,7 +34,7 @@ python main.py "D:\path\to\.minecraft"
 
 ## 打包
 
-- **Windows**：运行 `.\scripts\build_windows.ps1`，产物在 `dist\MCKeybindEditor` 和 `dist\MCKeybindEditor-windows-x64.zip`
+- **Windows**：运行 `.\scripts\build_windows.ps1`，单文件程序位于 `dist\windows-portable\MCKeybindEditor.exe`，并生成 `dist\MCKeybindEditor-windows-x64.zip`
 - **macOS**：运行 `bash scripts/build_macos.sh`
 - **Linux**：运行 `bash scripts/build_linux.sh`
 
