@@ -1,0 +1,32 @@
+# Virtual environments
+.build-venv/
+.venv/
+venv/
+env/
+
+# Build & packaging artifacts
+build/
+dist/
+*.spec
+*.egg-info/
+.eggs/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch / design tooling
+.impeccable/
